@@ -253,7 +253,7 @@ app.addEventListener('click', e => {
     if (!document.hidden) {
       window.open(card.href, '_blank', 'noopener,noreferrer');
     }
-  }, 1200);
+  }, 2500);
 
   const cancelFallback = () => clearTimeout(timer);
   window.addEventListener('blur', cancelFallback, { once: true });
