@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GBF Resource Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Replace your existing <nav id="jump-nav"> block with this: -->
+    <nav id="jump-nav" class="jump-nav" aria-label="Category navigation">
+        <div class="jump-nav-wrapper">
+            <div class="search-box">
+                <div class="search-box">
+                <input type="search" id="search-input" class="search-input" placeholder="Search guides, raids, tools..."
+                    aria-label="Search resources" />
+                <kbd class="search-kbd">/</kbd>
+                </div>
+            </div>
+            <div id="jump-nav-inner" class="jump-nav-inner"></div>
+        </div>
+    </nav>
+
+
+    <header class="page-header">
+        <h1>GBF Resource Hub</h1>
+        <p>Curated guides, tools, and raid setups</p>
+    </header>
+
+    <main id="app" class="container"></main>
+    <main id="app" class="container"></main>
+    <p id="no-results" class="no-results" hidden>No matching links found.</p>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+        ↑
+    </button>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
