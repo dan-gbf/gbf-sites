@@ -210,3 +210,58 @@ document.addEventListener('keydown', e => {
     searchInput.blur();
   }
 });
+
+// Open Discord links directly in the Discord app, with browser fallback
+function toDiscordAppUrl(href) {
+  try {
+    const url = new URL(href);
+    const host = url.hostname.replace(/^www\./, '');
+
+    if (host === 'discord.gg') {
+      const code = url.pathname.replace(/^\/+/, '');
+      return code ? `discord://-/invite/${code}` : null;
+    }
+
+    if (host === 'discord.com' || host.endsWith('.discord.com')) {
+      if (
+        url.pathname.startsWith('/invite/') ||
+        url.pathname.startsWith('/channels/') ||
+        url.pathname.startsWith('/users/')
+      ) {
+        return `discord://-${url.pathname}`;
+      }
+    }
+  } catch (_) {}
+  return null;
+}
+
+app.addEventListener('click', e => {
+  const card = e.target.closest('a.link-card');
+  if (!card) return;
+
+  // Keep middle-click, Ctrl+click, Cmd+click, and Shift+click working normally
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+  const appUrl = toDiscordAppUrl(card.href);
+  if (!appUrl) return;
+
+  e.preventDefault();
+  window.location.href = appUrl;
+
+  // If Discord didn't take focus within 1.2s, open the standard web link instead
+  const timer = setTimeout(() => {
+    if (!document.hidden) {
+      window.open(card.href, '_blank', 'noopener,noreferrer');
+    }
+  }, 1200);
+
+  const cancelFallback = () => clearTimeout(timer);
+  window.addEventListener('blur', cancelFallback, { once: true });
+  document.addEventListener(
+    'visibilitychange',
+    () => {
+      if (document.hidden) cancelFallback();
+    },
+    { once: true }
+  );
+});
